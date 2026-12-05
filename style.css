@@ -4667,3 +4667,228 @@ body.no-scroll {
     color: #9d9d9d;
     font-size: 13px;
 }
+
+/* =========================================================
+   HALAMAN GURU & TENAGA KEPENDIDIKAN (GTK)
+   ========================================================= */
+.gtk-section {
+    background-color: var(--surface-bg, #f8fafc);
+    padding: 60px 0 80px;
+}
+
+.gtk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.gtk-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.gtk-count-badge i {
+    color: var(--primary-navy, #1e3a8a);
+    font-size: 1.1rem;
+}
+
+.gtk-count-badge strong {
+    color: var(--primary-navy, #1e3a8a);
+    font-weight: 700;
+}
+
+.gtk-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 260px;
+}
+
+.gtk-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 340px;
+    min-width: 220px;
+}
+
+.gtk-search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.gtk-search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.gtk-search-box input:focus {
+    outline: none;
+    border-color: var(--primary-navy, #1e3a8a);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+.gtk-filter-select {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    cursor: pointer;
+    max-width: 300px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gtk-filter-select:focus {
+    outline: none;
+    border-color: var(--primary-navy, #1e3a8a);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+.gtk-table-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    overflow-x: auto;
+}
+
+.gtk-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.gtk-table thead th {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    white-space: nowrap;
+}
+
+.gtk-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.15s ease;
+}
+
+.gtk-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.gtk-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.gtk-table td {
+    padding: 14px 20px;
+    font-size: 0.94rem;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.gtk-table .col-no {
+    width: 64px;
+    text-align: center;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.gtk-table thead .col-no {
+    color: #ffffff;
+}
+
+.gtk-table .col-nama {
+    font-weight: 600;
+    color: #0f172a;
+    min-width: 240px;
+}
+
+.gtk-table .col-diklat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.diklat-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+}
+
+.gtk-empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: #64748b;
+}
+
+.gtk-empty-state i {
+    font-size: 2.5rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.gtk-empty-state p {
+    font-size: 0.98rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .gtk-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gtk-controls {
+        flex-direction: column;
+        justify-content: stretch;
+    }
+
+    .gtk-search-box,
+    .gtk-filter-select {
+        max-width: 100%;
+    }
+
+    .gtk-table thead th,
+    .gtk-table td {
+        padding: 12px 14px;
+        font-size: 0.88rem;
+    }
+}
