@@ -4787,8 +4787,12 @@ body.no-scroll {
     text-align: left;
 }
 
-.gtk-table thead th {
+.gtk-table thead tr {
     background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+}
+
+.gtk-table thead th {
+    background: transparent;
     color: #ffffff;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -4822,21 +4826,23 @@ body.no-scroll {
 .gtk-table .col-no {
     width: 64px;
     text-align: center;
+}
+
+.gtk-table tbody .col-no {
     font-weight: 600;
     color: #64748b;
 }
 
-.gtk-table thead .col-no {
-    color: #ffffff;
-}
-
 .gtk-table .col-nama {
-    font-weight: 600;
-    color: #0f172a;
     min-width: 240px;
 }
 
-.gtk-table .col-diklat {
+.gtk-table tbody .col-nama {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.gtk-table tbody .col-diklat {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
