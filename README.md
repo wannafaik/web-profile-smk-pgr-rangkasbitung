@@ -37,8 +37,8 @@ Website dirancang dengan mengutamakan prinsip antarmuka modern, kecepatan akses 
 Proyek ini dibangun menggunakan arsitektur web murni (*pure web stack*) tanpa dependensi framework JavaScript yang berat (seperti React/Vue), sehingga menghasilkan waktu pemuatan halaman (*page load*) yang sangat instan dan ramah kuota:
 
 * **HTML5**: Struktur semantik modern (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`).
-* **CSS3**: Sistem desain kustom terpusat pada `style.css` (lebih dari 4.600 baris) menggunakan CSS Variables, CSS Grid, Flexbox, animasi transisi halus, Glassmorphism, dan media queries breakpoint bertingkat.
-* **JavaScript (ES6+)**: Skrip interaktif murni (*Vanilla JS*) pada `script.js` untuk navigasi mobile, modal lightbox, dynamic counter animation, dan visualisasi grafik data alumni.
+* **CSS3**: Sistem desain kustom terpusat pada `style.css` (lebih dari 4.800 baris) menggunakan CSS Variables, CSS Grid, Flexbox, animasi transisi halus, Glassmorphism, dan media queries breakpoint bertingkat.
+* **JavaScript (ES6+)**: Skrip interaktif murni (*Vanilla JS*) pada `script.js` untuk navigasi mobile, modal lightbox, dynamic counter animation, render & filter tabel GTK dinamis (`guru-data.js`), dan visualisasi grafik data alumni.
 * **FontAwesome 6.4.0**: Koleksi ikon antarmuka dan logo media sosial resmi.
 * **Google Fonts**: Tipografi modern memadukan *Montserrat* (Heading, bobot tegas & elegan) dan *Poppins* (Body text, keterbacaan optimal).
 
@@ -67,6 +67,7 @@ web-profile-smk-pgr-rangkasbitung/
 ├── prestasi.html               # Rekap Prestasi Akademik & Non-Akademik
 ├── galeri.html                 # Dokumentasi Galeri Foto Sekolah
 ├── ekskul.html                 # Daftar 12 Ekstrakurikuler Sekolah
+├── guru.html                   # Daftar Guru & Tenaga Kependidikan (GTK)
 ├── testimoni.html              # Testimoni & Grafik Tracer Study BMW Alumni
 ├── publikasi.html              # Dokumen, Kalender & Unduhan Sekolah
 │
@@ -78,6 +79,8 @@ web-profile-smk-pgr-rangkasbitung/
 │
 ├── style.css                   # Berkas CSS utama (Desain, Tema, & Responsif)
 ├── script.js                   # Berkas JavaScript utama (Interaktivitas & Logika)
+├── guru-data.js                # Data array Guru & Tenaga Kependidikan (43 Guru)
+├── Buku_Panduan_Website_SMKS_PGRI_Rangkasbitung.docx  # Buku panduan pengelolaan (.docx)
 └── README.md                   # Dokumentasi teknis proyek
 ```
 
@@ -146,6 +149,12 @@ Daftar 12 ekstrakurikuler sekolah dengan kartu modern bergradien warna tanpa dep
 ### 10. `publikasi.html` (Pusat Unduhan)
 Akses materi dan berkas penting sekolah: Brosur SPMB digital, panduan kurikulum, kalender akademik, dan majalah sekolah.
 
+### 11. `guru.html` (Guru & Tenaga Kependidikan / GTK)
+Halaman direktori resmi Dewan Guru SMKS PGRI Rangkasbitung:
+* Menampilkan daftar lengkap 43 guru beserta badge mata diklat yang diampu.
+* Data guru dipisahkan secara modular di dalam `guru-data.js` dan di-render otomatis ke tabel oleh `script.js` agar struktur HTML tetap bersih dan mudah diperbarui.
+* Dilengkapi fitur **pencarian real-time** (berdasarkan nama guru atau mata diklat), **filter dropdown mata diklat otomatis**, penghitung jumlah data yang tampil, serta tampilan *empty state* jika pencarian tidak ditemukan.
+
 ---
 
 ## 🚀 Fitur-Fitur Unggulan
@@ -176,6 +185,10 @@ Akses materi dan berkas penting sekolah: Brosur SPMB digital, panduan kurikulum,
   * **WhatsApp Official**: `https://wa.me/6281943760729`
   * **Email Layanan**: `mailto:smkspgrirangkasbitung@gmail.com`
   * **Call Center**: Layanan telepon sekolah.
+
+### 5. Direktori Guru & Tenaga Kependidikan Dinamis (`guru.html` & `guru-data.js`)
+* Memisahkan lapisan data (`guru-data.js`) dari tampilan (`guru.html`) dan logika (`script.js`).
+* Tabel otomatis membuat penomoran, badge mata diklat, daftar opsi filter unik yang diurutkan secara alfabetis (locale `id`), serta penyaringan instan tanpa reload halaman.
 
 ---
 
@@ -217,7 +230,7 @@ Jika ada data angkatan kelulusan baru (misalnya tahun `2026/2027`):
 > Tampilan tombol di mobile telah diproteksi dengan *horizontal touch-swipe*, sehingga penambahan banyak tahun tidak akan merusak layout.
 
 ### B. Mengubah Nomor WhatsApp & Email
-Seluruh nomor WhatsApp dan email di 15 halaman HTML telah diseragamkan:
+Seluruh nomor WhatsApp dan email di 16 halaman HTML telah diseragamkan:
 * **Nomor WhatsApp**: `+62 819-4376-0729` (Format link: `https://wa.me/6281943760729`).
 * **Email Resmi**: `smkspgrirangkasbitung@gmail.com` (Format link: `mailto:smkspgrirangkasbitung@gmail.com`).
 * Jika ada perubahan kontak di masa depan, gunakan fitur *Find & Replace* di editor kode untuk memperbarui kedua nilai tersebut di seluruh file `.html`.
@@ -228,6 +241,19 @@ Pada `script.js` baris ke-330:
 const defaultProfileVideoUrl = "https://www.youtube.com/watch?v=pJr1MqxACHE";
 ```
 Ganti URL di atas dengan tautan video YouTube sekolah yang baru (bisa berupa video landscape maupun shorts).
+
+### D. Menambah, Mengubah, atau Menghapus Data Guru (`guru-data.js`)
+Untuk memperbarui daftar Dewan Guru pada halaman `guru.html`, cukup buka file **`guru-data.js`** lalu edit array `window.gtkData`:
+```javascript
+window.gtkData = [
+  { nama: "Hj. Sairah, S.Pd", diklat: ["Bahasa Indonesia"] },
+  // Contoh guru yang mengampu lebih dari 1 mata diklat:
+  { nama: "Irwan Riyadi, S.Pd", diklat: ["Bahasa Inggris", "Informatika"] },
+  // Tambahkan data guru baru di bawah ini:
+  { nama: "Nama Guru Baru, S.Pd", diklat: ["Mata Diklat 1"] }
+];
+```
+> Penomoran tabel, jumlah total guru, dan daftar pilihan filter mata diklat akan ter-update secara otomatis tanpa perlu menyentuh kode `guru.html`.
 
 ---
 
