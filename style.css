@@ -917,6 +917,7 @@ body {
 
 .page-breadcrumb {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -4857,6 +4858,10 @@ body.no-scroll {
     background-color: #eff6ff;
     color: #1e3a8a;
     border: 1px solid #bfdbfe;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
 }
 
 .gtk-empty-state {
@@ -4877,24 +4882,140 @@ body.no-scroll {
 }
 
 @media (max-width: 768px) {
+    .gtk-section {
+        padding: 40px 0 60px;
+        overflow-x: hidden;
+    }
+
     .gtk-toolbar {
         flex-direction: column;
         align-items: stretch;
+        padding: 14px 16px;
+        gap: 12px;
     }
 
     .gtk-controls {
+        flex: none;
         flex-direction: column;
         justify-content: stretch;
+        min-width: 0;
+        width: 100%;
     }
 
     .gtk-search-box,
     .gtk-filter-select {
+        flex: none;
         max-width: 100%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .gtk-filter-select {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .gtk-table thead th,
     .gtk-table td {
         padding: 12px 14px;
         font-size: 0.88rem;
+    }
+
+    .gtk-table .col-nama {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 640px) {
+    .gtk-table-wrapper {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        overflow-x: visible;
+    }
+
+    .gtk-table,
+    .gtk-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .gtk-table thead {
+        display: none;
+    }
+
+    .gtk-table tbody tr {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 8px;
+        align-items: start;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .gtk-table tbody tr:last-child {
+        margin-bottom: 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .gtk-table tbody td {
+        padding: 0;
+        border: none;
+    }
+
+    .gtk-table tbody .col-no {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #1e3a8a;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    .gtk-table tbody .col-nama {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        font-size: 0.94rem;
+        line-height: 1.35;
+        word-break: break-word;
+    }
+
+    .gtk-table tbody .col-diklat {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .diklat-badge {
+        font-size: 0.78rem;
+        padding: 4px 10px;
+        border-radius: 8px;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
+        word-break: break-word;
+    }
+
+    .gtk-empty-state {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
     }
 }
