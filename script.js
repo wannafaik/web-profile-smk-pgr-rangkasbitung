@@ -402,4 +402,107 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // =========================================================
+  // 8. RENDER, FILTER & PENCARIAN GURU DAN TENAGA KEPENDIDIKAN (GTK)
+  // =========================================================
+  const gtkTableBody = document.getElementById("gtkTableBody");
+  const gtkSearchInput = document.getElementById("gtkSearchInput");
+  const gtkSubjectFilter = document.getElementById("gtkSubjectFilter");
+  const gtkCount = document.getElementById("gtkCount");
+  const gtkTotal = document.getElementById("gtkTotal");
+  const gtkEmptyState = document.getElementById("gtkEmptyState");
+
+  if (gtkTableBody && gtkSearchInput && gtkSubjectFilter) {
+    const dataGuru = Array.isArray(window.gtkData) ? window.gtkData : [];
+
+    // Render baris tabel secara otomatis dari guru-data.js
+    if (dataGuru.length > 0) {
+      const fragment = document.createDocumentFragment();
+      dataGuru.forEach((guru, index) => {
+        const tr = document.createElement("tr");
+
+        const tdNo = document.createElement("td");
+        tdNo.className = "col-no";
+        tdNo.textContent = index + 1;
+
+        const tdNama = document.createElement("td");
+        tdNama.className = "col-nama";
+        tdNama.textContent = guru.nama;
+
+        const tdDiklat = document.createElement("td");
+        tdDiklat.className = "col-diklat";
+        guru.diklat.forEach((mapel) => {
+          const span = document.createElement("span");
+          span.className = "diklat-badge";
+          span.textContent = mapel;
+          tdDiklat.appendChild(span);
+        });
+
+        tr.appendChild(tdNo);
+        tr.appendChild(tdNama);
+        tr.appendChild(tdDiklat);
+        fragment.appendChild(tr);
+      });
+      gtkTableBody.innerHTML = "";
+      gtkTableBody.appendChild(fragment);
+    }
+
+    const gtkRows = Array.from(gtkTableBody.querySelectorAll("tr"));
+    if (gtkCount) gtkCount.textContent = gtkRows.length;
+    if (gtkTotal) gtkTotal.textContent = gtkRows.length;
+
+    const uniqueSubjects = new Set();
+
+    gtkRows.forEach((row) => {
+      row.querySelectorAll(".diklat-badge").forEach((badge) => {
+        uniqueSubjects.add(badge.textContent.trim());
+      });
+    });
+
+    Array.from(uniqueSubjects)
+      .sort((a, b) => a.localeCompare(b, "id"))
+      .forEach((subject) => {
+        const option = document.createElement("option");
+        option.value = subject;
+        option.textContent = subject;
+        gtkSubjectFilter.appendChild(option);
+      });
+
+    const filterGtkRows = () => {
+      const query = gtkSearchInput.value.trim().toLowerCase();
+      const selectedSubject = gtkSubjectFilter.value;
+      let visibleCount = 0;
+
+      gtkRows.forEach((row) => {
+        const nama = row.querySelector(".col-nama").textContent.toLowerCase();
+        const badges = Array.from(row.querySelectorAll(".diklat-badge")).map((b) =>
+          b.textContent.trim()
+        );
+        const diklatText = badges.join(" ").toLowerCase();
+
+        const matchesQuery =
+          !query || nama.includes(query) || diklatText.includes(query);
+        const matchesSubject =
+          selectedSubject === "all" || badges.includes(selectedSubject);
+
+        if (matchesQuery && matchesSubject) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          row.style.display = "none";
+        }
+      });
+
+      if (gtkCount) {
+        gtkCount.textContent = visibleCount;
+      }
+      if (gtkEmptyState) {
+        gtkEmptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    };
+
+    gtkSearchInput.addEventListener("input", filterGtkRows);
+    gtkSubjectFilter.addEventListener("change", filterGtkRows);
+  }
 });
